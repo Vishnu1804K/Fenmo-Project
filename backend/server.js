@@ -27,7 +27,7 @@ sqlite.exec(`
   )
 `);
 
-app.use(cors());
+app.use(cors()); // In production, you might want to restrict this to your frontend URL
 app.use(express.json());
 
 // Validation schemas

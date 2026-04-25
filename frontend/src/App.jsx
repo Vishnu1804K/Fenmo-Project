@@ -17,7 +17,8 @@ function App() {
       if (categoryFilter) params.append('category', categoryFilter);
       if (sortOrder) params.append('sort', sortOrder);
       
-      const response = await fetch(`/api/expenses?${params.toString()}`);
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+      const response = await fetch(`${API_URL}/api/expenses?${params.toString()}`);
       if (!response.ok) throw new Error('Failed to fetch expenses');
       const data = await response.json();
       setExpenses(data);
